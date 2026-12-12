@@ -4,10 +4,6 @@
 
 A hardware-based digital system that generates four-bit pseudorandom sequences, converts the parallel data into a serial stream, and detects the pattern **`1100`** using a Mealy finite-state machine. A timing controller coordinates the modules and a D flip-flop registers the detection output.
 
-<p align="center"><img src="assets/media/fabricated-pcb-front.jpg" alt="Actual fabricated PCB component side with 74-series logic ICs" width="620"></p>
-
-<p align="center"><em>Actual PCB assembled for the group project — no microcontroller or firmware.</em></p>
-
 ## System architecture
 
 ![PRSG, PISO, controller, Mealy FSM and registered output architecture](assets/architecture.svg)
