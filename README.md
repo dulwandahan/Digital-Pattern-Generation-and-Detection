@@ -2,80 +2,93 @@
 
 **IE3004 · Digital Systems Design · SLIIT · Year 3, Semester 1**
 
-A TTL logic-based system that generates four-bit pseudorandom patterns, converts them to a serial bitstream, and detects the sequence **`1100`** using a Mealy finite-state machine. A dedicated controller coordinates the stages and an output flip-flop registers the detection signal. This project uses digital logic ICs, **not a microcontroller**.
+A hardware-based digital system that generates four-bit pseudorandom sequences, converts the parallel data into a serial stream, and detects the pattern **`1100`** using a Mealy finite-state machine. A timing controller coordinates the modules and a D flip-flop registers the detection output.
 
-![Original architecture](assets/architecture.svg)
+<p align="center"><img src="assets/media/fabricated-pcb-front.jpg" alt="Actual fabricated PCB component side with 74-series logic ICs" width="620"></p>
 
-## Core modules
+<p align="center"><em>Actual PCB assembled for the group project — no microcontroller or firmware.</em></p>
 
-| Block | Design purpose |
+## System architecture
+
+![PRSG, PISO, controller, Mealy FSM and registered output architecture](assets/architecture.svg)
+
+| Module | Purpose |
 | --- | --- |
-| **PRSG** | Generate a repeating 4-bit sequence using D flip-flops, multiplexing, and feedback |
-| **PISO** | Parallel-in, serial-out shift register |
-| **TSCU** | Five-state timing and synchronization control |
-| **Mealy FSM** | Detect serial pattern **1100** |
-| **Registered output** | Clock-aligned pattern detection output |
+| **4-bit PRSG** | Generates a repeating pseudorandom sequence using flip-flops and feedback logic |
+| **PISO register** | Converts parallel data to a serial bitstream |
+| **TSCU** | Synchronizes sequence generation with serial data transmission |
+| **Mealy FSM** | Recognizes the serial pattern **1100** |
+| **Registered output** | Synchronizes the detector output to the clock |
 
-The controller uses the five-clock control sequences **Y1 = `00001`** (PRSG update) and **Y2 = `01111`** (PISO load/shift). The report records a 15-state nonzero PRSG sequence starting from `0001` and a repetition interval of 75 system clocks, excluding start-up.
+The timing controller generates **Y1 = `00001`** for PRSG updates and **Y2 = `01111`** for PISO loading and shifting. The report describes a 15-state nonzero sequence from the PRSG, with a 75-clock repetition period excluding initialization.
 
-## Original Proteus design
+## Original Proteus simulation
 
-*Original Proteus simulation — original photograph or simulation image included in the prepared media package.*
+![Original Proteus digital pattern detection simulation](simulation/proteus-simulation.png)
 
-**Open the Proteus project file (native Proteus source in prepared package)** — the native `.pdsprj` design supplied with this project. Open it using a compatible version of Proteus Design Suite and the relevant digital simulation libraries.
+The individual modules were simulated in **Proteus Design Suite** before being assembled on a physical breadboard.
 
-## Physical breadboard prototype
+**[Open the original Proteus project](proteus/Optimized.pdsprj)** · Native `.pdsprj` source file.
 
-*Actual breadboard implementation — original photograph or simulation image included in the prepared media package.*
+## Hardware implementation
 
-The report documents breadboard implementation and functional hardware testing after simulation of the main digital logic modules.
+### Breadboard testing
 
-## Pattern detector FSM
+<p align="center"><img src="assets/media/breadboard-testing.jpg" alt="Original powered breadboard test of the digital logic circuit" width="680"></p>
 
-*Original FSM state diagram — original photograph or simulation image included in the prepared media package.*
+<p align="center"><em>Real breadboard testing with 74-series logic ICs, interconnected stages and indicator LEDs.</em></p>
 
-The detector processes the PISO serial output and identifies the seed pattern **1100**. An additional flip-flop registers the raw Mealy output to reduce short glitches and provide a synchronous detection signal.
+### Fabricated PCB — component side
 
-## PCB design
+<p align="center"><img src="assets/media/fabricated-pcb-front.jpg" alt="Component side of the hand-fabricated PCB with TTL integrated circuits" width="570"></p>
 
-*PCB layout artwork — original photograph or simulation image included in the prepared media package.*
+### Fabricated PCB — solder side
 
-The assignment includes this PCB layout. **The image still shows connection/airwire indicators**, so it should be treated as PCB-design documentation rather than independent proof of complete routing, fabrication, or final-board testing.
+<p align="center"><img src="assets/media/fabricated-pcb-solder-side.jpg" alt="Solder side showing copper tracks and manually soldered jumper wires" width="570"></p>
 
-## Development workflow
+The PCB photographs show the **physical build**, including jumper wires used to complete connections. The separate PCB-layout illustration below is a design artifact; visible unrouted connection indicators in that image should not be interpreted as a verified completed layout.
 
-1. Designed PRSG, PISO, timing-control FSM, and pattern-detection FSM.
-2. Derived and simplified state-transition logic.
-3. Simulated the stages using **Proteus Design Suite**.
-4. Integrated and assembled the circuit on breadboards.
-5. Examined PCB layout for hardware implementation.
+### PCB design artwork
 
-## Implementation notes
+<p align="center"><img src="hardware/pcb-layout.jpeg" alt="PCB layout artwork from the original assignment report" width="630"></p>
 
-- Main topics: **74xx logic, D flip-flops, multiplexers, Karnaugh maps, sequential logic, synchronized clocking, Mealy FSM design, and hardware prototyping**.
-- The original report inconsistently describes the PRSG feedback as **OR** and **XOR**. Check the native Proteus circuit when examining the exact feedback implementation; this README does not silently choose one interpretation.
-- Simulation and prototype tests are documented, but the report does not provide independently measured timing or error-rate data.
-- The full original report is not included because it contains student identification details and was prepared by a group.
+## Hardware demonstration
+
+**[▶ View the original prototype demonstration video](assets/media/hardware-demo.mp4)**
+
+The MP4 is linked as a repository file because inline video playback is not guaranteed in GitHub README previews.
+
+## Pattern detection logic
+
+![Mealy FSM state diagram for the pattern 1100](assets/fsm-state-diagram.png)
+
+The **Mealy FSM** processes bits from the PISO serial output. A further D flip-flop registers its raw detection signal for clock-synchronized output.
+
+## Engineering workflow
+
+1. Designed the four-bit PRSG, PISO shift register, TSCU and Mealy FSM.
+2. Derived state transitions and combinational logic using Boolean expressions and Karnaugh maps.
+3. Simulated the modules using Proteus.
+4. Assembled and connected the stages on breadboards.
+5. Designed PCB artwork and built a physical PCB prototype.
+6. Inspected timing, serial transfer and detection behavior during testing.
+
+## Tools and components
+
+`Proteus Design Suite` · `74xx TTL logic` · `D flip-flops` · `Multiplexers` · `Sequential logic` · `FSM` · `PCB fabrication` · `Hardware prototyping`
+
+## Technical notes
+
+- The original report inconsistently calls the PRSG feedback logic **OR** and **XOR**; consult the provided Proteus design for the exact circuit implementation.
+- Hardware photographs document assembly and testing, but are not calibrated timing or performance measurements.
+- This is a **group engineering project**. Original full-report distribution is omitted here because it includes student IDs.
+
+[Read the technical notes](docs/PROJECT-NOTES.md)
 
 ## Contributors
 
-**Group 04 · IE3004 · Sri Lanka Institute of Information Technology**
+**Group 04 — IE3004 Digital Systems Design, Sri Lanka Institute of Information Technology**
 
-- J. A. P. D. Dahan
-- U. S. T. Perera
-- M. T. M. Dushan
-
-## Original photographs, PCB and demonstration
-
-The project has verified original photos of the **fabricated PCB component side**, **jumper-wired solder side**, and **working breadboard** as well as a recorded hardware demonstration. The media files are prepared for upload; this README will display the actual images after they are published.
-
-## Repository layout
-
-```text
-assets/       architecture and original FSM illustrations
-simulation/   Proteus circuit screenshot
-hardware/     original breadboard and PCB layout images
-proteus/      original .pdsprj project
-docs/        notes and provenance
-README.md     project overview
-```
+- **J. A. P. D. Dahan**
+- **U. S. T. Perera**
+- **M. T. M. Dushan**
