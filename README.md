@@ -1,6 +1,6 @@
 # Digital Pattern Generation & Detection System
 
-**IE3004 · Digital Systems Design · SLIIT · Year 3, Semester 1**
+
 
 A hardware-based digital system that generates four-bit pseudorandom sequences, converts the parallel data into a serial stream, and detects the pattern **`1100`** using a Mealy finite-state machine. A timing controller coordinates the modules and a D flip-flop registers the detection output.
 
